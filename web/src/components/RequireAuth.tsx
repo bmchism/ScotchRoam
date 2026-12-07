@@ -1,5 +1,5 @@
 import type { ReactElement } from "react";
-import { Navigate, useLocation, useParams } from "react-router-dom";
+import { Navigate, useParams } from "react-router-dom";
 import { useAuth } from "../lib/auth";
 import { SkeletonList } from "./Skeleton";
 
@@ -19,7 +19,6 @@ export default function RequireAuth({
   admin?: boolean;
 }) {
   const { user, isAdmin, loading } = useAuth();
-  const location = useLocation();
   const params = useParams();
 
   if (loading) {

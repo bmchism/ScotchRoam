@@ -1,7 +1,7 @@
 import { useEffect } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
-import { BottleMark, BookIcon, CameraIcon, UsersIcon, GlassIcon } from "../icons";
+import { BottleMark, BookIcon, UsersIcon, GlassIcon } from "../icons";
 import AuthForm from "../components/AuthForm";
 import LegalFooter from "../components/LegalFooter";
 import { useAuth } from "../lib/auth";
@@ -21,7 +21,6 @@ const FEATURES = [
   { Icon: BookIcon, title: "Learn about Scotch", body: "Regions, distilleries, tasting technique — no snobbery required.", c: "#5c7a5a", c2: "#3a5438" },
   { Icon: UsersIcon, title: "Host live tastings", body: "Everyone joins by QR on their phones, rates each pour together, and scores reveal at once.", c: "#722F37", c2: "#4a1c22" },
   { Icon: GlassIcon, title: "Score & quiz", body: "Rate appearance, nose, palate, and finish — then a quick quiz crowns the night's whiskey expert.", c: "#5E8C7D", c2: "#3c6457" },
-  { Icon: CameraIcon, title: "Scan any bottle", body: "Snap a label to pull up its full profile and drop it straight into your flight.", c: "#9AA7B2", c2: "#6b7a85" },
 ];
 
 export default function Landing() {
@@ -60,7 +59,7 @@ export default function Landing() {
             Turn any get-together into a guided Scotch tasting — pour, score each
             sip together, and crown a winner. No expertise needed.
           </p>
-          <a href="#join" className="btn land-hero-cta">Start your free tasting →</a>
+          <Link to="/home" className="btn land-hero-cta">Start your free tasting →</Link>
         </div>
       </motion.header>
 
@@ -140,13 +139,13 @@ export default function Landing() {
         ) : (
           <>
             <div className="section-head" style={{ textAlign: "center" }}>
-              <span className="kicker">Log in or sign up</span>
-              <h2>Get started</h2>
+              <span className="kicker">Optional</span>
+              <h2>Sign in to sync</h2>
             </div>
             <AuthForm onDone={done} />
             <p className="muted" style={{ textAlign: "center", fontSize: 13, marginTop: 12 }}>
-              Invited to a tasting? Just open the link or scan the QR code your host
-              shared — no account needed to taste along.
+              Everything is free and open — no account needed. Sign in only if you want
+              your shelf, history, and notes synced across devices.
             </p>
           </>
         )}

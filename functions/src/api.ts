@@ -235,6 +235,7 @@ export const handler = async (event: AppSyncEvent): Promise<unknown> => {
       await deleteItem(keys.bottle(a.id));
       return true;
     case "recognizeBottle":
+      if (!isAdmin(event)) throw new Error("admins only"); // Claude vision spend
       return recognizeBottle(a.imageKey);
     case "saveMyProfile":
       return saveMyProfile(requireUser(event), a.input);
