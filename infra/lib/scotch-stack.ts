@@ -51,6 +51,7 @@ export class ScotchStack extends Stack {
       sortKey: { name: "SK", type: dynamodb.AttributeType.STRING },
       billingMode: dynamodb.BillingMode.PAY_PER_REQUEST,
       pointInTimeRecoverySpecification: { pointInTimeRecoveryEnabled: true }, // PITR (decided)
+      timeToLiveAttribute: "ttl", // email codes, tokens and rate counters expire on their own
       removalPolicy: RemovalPolicy.RETAIN, // never drop user data on stack delete
     });
     table.addGlobalSecondaryIndex({
@@ -392,6 +393,7 @@ export class ScotchStack extends Stack {
 
     // Grants
     table.grantReadWriteData(apiFn);
+    apiFn.addToRolePolicy(new iam.PolicyStatement({ actions: ["ses:SendEmail"], resources: [`arn:aws:ses:${this.region}:${this.account}:identity/roamthrough.com`, `arn:aws:ses:${this.region}:${this.account}:identity/hello@roamthrough.com`] })); // email codes (verified identities only)
     table.grantReadWriteData(enrichFn);
     table.grantReadWriteData(quizFn);
     table.grantReadWriteData(prewarmOneFn);
@@ -578,6 +580,8 @@ export class ScotchStack extends Stack {
       "saveMyTasting",
       "saveEmailTasting",
       "deleteEmailTasting",
+      "requestEmailCode",
+      "verifyEmailCode",
       "deleteMyTasting",
       "setFavorite",
       "setShelf",
