@@ -39,7 +39,7 @@ export default function Distilleries() {
             >
               <Link to={`/distillery/${w.id}`} className="card tap" style={{ display: "block" }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-                  <span style={{ width: 40, height: 40, borderRadius: 10, background: "linear-gradient(150deg, #722F37, #4a1c22)", display: "grid", placeItems: "center", color: "#fff", flexShrink: 0 }}>
+                  <span style={{ width: 40, height: 40, borderRadius: 10, background: "linear-gradient(150deg, var(--primary), var(--ink))", display: "grid", placeItems: "center", color: "var(--white)", flexShrink: 0 }}>
                     <BarrelIcon size={20} />
                   </span>
                   <div style={{ minWidth: 0 }}>
