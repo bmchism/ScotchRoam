@@ -31,8 +31,8 @@ export default defineConfig({
         short_name: "Scotch Roam",
         description:
           "Learn Scotch whisky, scan bottles, host live tastings, and take notes.",
-        theme_color: "#C28A3D",
-        background_color: "#FBF7F0",
+        theme_color: "#0B7A75",
+        background_color: "#FFF3DC",
         display: "standalone",
         start_url: "/",
         icons: [
