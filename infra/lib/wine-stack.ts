@@ -381,7 +381,6 @@ export class WineStack extends Stack {
     });
     const costFn = makeFn("CostApiFn", "costApi.ts", "handler", { timeout: Duration.seconds(30) });
     const chatFn = makeFn("ChatFn", "chat.ts", "handler", { timeout: Duration.seconds(30) });
-    const inviteFn = makeFn("InviteFn", "invite.ts");
     const reminderFn = makeFn("ReminderSweepFn", "reminderSweep.ts");
     const moderateFn = makeFn("ModerateFn", "moderate.ts", "handler", { timeout: Duration.seconds(30) });
     const prewarmListFn = makeFn("PrewarmListFn", "prewarm.ts", "list");
@@ -402,8 +401,6 @@ export class WineStack extends Stack {
     table.grantReadWriteData(chatFn); // chat response cache
     table.grantReadData(moderateFn);
     anthropicSecret.grantRead(moderateFn);
-    resendSecret.grantRead(inviteFn);
-    twilioSecret.grantRead(inviteFn);
     table.grantReadWriteData(reminderFn);
     resendSecret.grantRead(reminderFn);
     twilioSecret.grantRead(reminderFn);
@@ -591,9 +588,6 @@ export class WineStack extends Stack {
     const chatDs = api.addLambdaDataSource("ChatDs", chatFn);
     chatDs.createResolver("Mutation_askChat", { typeName: "Mutation", fieldName: "askChat" });
 
-    const inviteDs = api.addLambdaDataSource("InviteDs", inviteFn);
-    inviteDs.createResolver("Mutation_sendInvite", { typeName: "Mutation", fieldName: "sendInvite" });
-    inviteDs.createResolver("Mutation_sendRecap", { typeName: "Mutation", fieldName: "sendRecap" });
 
     const moderateDs = api.addLambdaDataSource("ModerateDs", moderateFn);
     moderateDs.createResolver("Mutation_moderateReview", { typeName: "Mutation", fieldName: "moderateReview" });
