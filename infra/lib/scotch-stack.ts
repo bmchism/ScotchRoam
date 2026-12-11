@@ -105,7 +105,7 @@ export class ScotchStack extends Stack {
 
     // ---------------------------------------------------------------- Auth
     const userPool = new cognito.UserPool(this, "UserPool", {
-      selfSignUpEnabled: true,
+      selfSignUpEnabled: false, // unused: admin sign-in is the shared pool below
       signInAliases: { email: true },
       autoVerify: { email: true },
       passwordPolicy: {
@@ -206,6 +206,11 @@ export class ScotchStack extends Stack {
       groupName: "admins",
       description: "Owner/admin users",
     });
+
+    // One admin login for every spirit app: the shared pool owned by SpiritAuthStack
+    // (admin-created users only, no federated providers). The per-app pool above is
+    // kept so no user data is deleted, but nothing trusts it any more.
+    const adminPool = cognito.UserPool.fromUserPoolId(this, "AdminPool", "us-east-1_JWONaq4Kj");
 
     // ------------------------------------------------------------- Storage
     const uploads = new s3.Bucket(this, "Uploads", {
@@ -344,7 +349,7 @@ export class ScotchStack extends Stack {
       ANTHROPIC_SECRET_ARN: anthropicSecret.secretArn,
       ANTHROPIC_ADMIN_SECRET_ARN: anthropicAdminSecret.secretArn,
       UPLOAD_BUCKET: uploads.bucketName,
-      USER_POOL_ID: userPool.userPoolId,
+      USER_POOL_ID: adminPool.userPoolId,
       MONTHLY_BUDGET: String(config.monthlyBudget),
       RESEND_SECRET_ARN: resendSecret.secretArn,
       TWILIO_SECRET_ARN: twilioSecret.secretArn,
@@ -464,7 +469,7 @@ export class ScotchStack extends Stack {
           "cognito-idp:AdminCreateUser",
           "cognito-idp:AdminSetUserPassword",
         ],
-        resources: [userPool.userPoolArn],
+        resources: [adminPool.userPoolArn],
       })
     );
 
@@ -525,7 +530,7 @@ export class ScotchStack extends Stack {
         additionalAuthorizationModes: [
           {
             authorizationType: appsync.AuthorizationType.USER_POOL,
-            userPoolConfig: { userPool },
+            userPoolConfig: { userPool: adminPool },
           },
         ],
       },
@@ -695,8 +700,8 @@ export class ScotchStack extends Stack {
     new CfnOutput(this, "GraphQLUrl", { value: api.graphqlUrl });
     new CfnOutput(this, "GraphQLApiId", { value: api.apiId });
     new CfnOutput(this, "GraphQLApiKey", { value: api.apiKey ?? "" });
-    new CfnOutput(this, "UserPoolId", { value: userPool.userPoolId });
-    new CfnOutput(this, "UserPoolClientId", { value: userPoolClient.userPoolClientId });
+    new CfnOutput(this, "UserPoolId", { value: adminPool.userPoolId });
+    new CfnOutput(this, "UserPoolClientId", { value: "28ce463bvdb9l7e47spllk1hp8" });
     new CfnOutput(this, "UploadsBucket", { value: uploads.bucketName });
     new CfnOutput(this, "SiteBucketName", { value: site.bucketName });
     new CfnOutput(this, "CloudFrontDomain", { value: distribution.distributionDomainName });
