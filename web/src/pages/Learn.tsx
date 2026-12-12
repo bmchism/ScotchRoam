@@ -2,7 +2,6 @@ import { Link } from "react-router-dom";
 import AppBar from "../components/AppBar";
 import VideoEmbed from "../components/VideoEmbed";
 import { articles } from "../data/learn";
-import { PHOTOS } from "../data/process";
 import { wineTypeGuides } from "../data/learn";
 
 const VIDEOS = [
@@ -26,13 +25,13 @@ export default function Learn() {
 
         <figure className="learn-hero">
           <img
-            src={PHOTOS.barrels}
-            alt="Bourbon barrels aging in a Kentucky rickhouse"
+            src="/photos/tile1.webp"
+            alt="Kilchurn Castle reflected in Loch Awe"
             loading="lazy"
             referrerPolicy="no-referrer"
             onError={(e) => { (e.currentTarget.closest("figure") as HTMLElement).style.display = "none"; }}
           />
-          <figcaption>Bourbon barrels aging in a rickhouse</figcaption>
+          <figcaption>Kilchurn Castle on Loch Awe, Scotland</figcaption>
         </figure>
 
         <div className="section-head">
