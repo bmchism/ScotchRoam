@@ -3,7 +3,7 @@ import { bottleById } from "./bottles";
 export interface Flight { id: string; title: string; subtitle: string; bottleIds: string[]; curated: boolean; }
 export const curatedFlights: Flight[] = [
   { id: "scotch-101", title: "Scotch 101", subtitle: "A guided intro from light Speyside to smoky Islay.", bottleIds: ["glenfiddich-12", "glenlivet-12", "highland-park-12", "laphroaig-10"], curated: true },
-  { id: "islay-showdown", title: "Islay Showdown", subtitle: "The peat island's finest — smoke, salt, and iodine.", bottleIds: ["laphroaig-10", "lagavulin-16", "ardbeg-10"], curated: true },
+  { id: "islay-showdown", title: "Islay Showdown", subtitle: "The peat island's finest: smoke, salt, and iodine.", bottleIds: ["laphroaig-10", "lagavulin-16", "ardbeg-10"], curated: true },
   { id: "speyside-elegance", title: "Speyside Elegance", subtitle: "Fruit, sherry, and elegance from Scotland's heartland.", bottleIds: ["glenfiddich-12", "macallan-12-sherry", "balvenie-doublewood-12", "aberlour-12"], curated: true },
   { id: "sherry-cask-journey", title: "Sherry Cask Journey", subtitle: "Dried fruit, spice, and chocolate from European oak.", bottleIds: ["macallan-12-sherry", "aberlour-12", "dalmore-12", "highland-park-12"], curated: true },
   { id: "coastal-malts", title: "Coastal & Maritime", subtitle: "Salt, sea spray, and maritime character from Scotland's shores.", bottleIds: ["talisker-10", "oban-14", "springbank-10", "highland-park-12"], curated: true },

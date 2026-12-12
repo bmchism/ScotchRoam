@@ -5,7 +5,7 @@ import { articles } from "../data/learn";
 import { wineTypeGuides } from "../data/learn";
 
 const VIDEOS = [
-  { id: "KrBITMUbvi4", title: "How to taste a single malt — Edradour distillery" },
+  { id: "KrBITMUbvi4", title: "How to taste a single malt: Edradour distillery" },
   { id: "5BLZOau7Ers", title: "How Scotch malt whisky is made" },
 ];
 
@@ -18,7 +18,7 @@ export default function Learn() {
           <span className="kicker">Scotch 101</span>
           <h1>Learn the Dram</h1>
           <p>
-            What Scotch is, how it's made, and what sets each style apart —
+            What Scotch is, how it's made, and what sets each style apart, 
             the foundation for a great tasting.
           </p>
         </div>
@@ -42,7 +42,7 @@ export default function Learn() {
           <div className="journey-scene" style={{ display: "grid", placeItems: "center", fontSize: 44 }}>🥃</div>
           <div className="journey-body">
             <div className="journey-title">The Scotch Tasting Method</div>
-            <p>Look, nose, taste, finish — a structured approach to any dram of Scotch.</p>
+            <p>Look, nose, taste, finish: a structured approach to any dram of Scotch.</p>
             <span className="journey-go">Learn to taste →</span>
           </div>
         </Link>
@@ -98,7 +98,7 @@ export default function Learn() {
           <div className="journey-scene" style={{ display: "grid", placeItems: "center", fontSize: 44 }}>🛢️</div>
           <div className="journey-body">
             <div className="journey-title">The 8-stage journey</div>
-            <p>Grain to glass — tap through an interactive, illustrated walkthrough of how single malt Scotch is made.</p>
+            <p>Grain to glass: tap through an interactive, illustrated walkthrough of how single malt Scotch is made.</p>
             <span className="journey-go">Start the journey →</span>
           </div>
         </Link>
