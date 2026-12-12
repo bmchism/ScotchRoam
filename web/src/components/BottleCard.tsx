@@ -7,7 +7,7 @@ import { ChevronRight } from "../icons";
 export default function BottleCard({ bottle, index = 0 }: { bottle: Bottle; index?: number }) {
   const imageUrl = bottle.imageKeys?.[0];
   const accent = bottle.accent || "var(--primary)";
-  const style = bottle.style || bottle.expression || "Straight";
+  const style = bottle.style || bottle.expression || "Single Malt";
   const producer = bottle.producer || bottle.brand || "";
   const region = bottle.region || "";
   const flavors = bottle.flavors ?? [];
@@ -25,7 +25,6 @@ export default function BottleCard({ bottle, index = 0 }: { bottle: Bottle; inde
           ) : (
             <BottleVisual name={producer} accent={accent} size={56} />
           )}
-          {(bottle.style || bottle.expression) === "Bottled-in-Bond" && <span className="af-corner" title="Bottled-in-Bond" aria-label="Bottled-in-Bond">🏛️</span>}
         </div>
         <div className="body">
           <span className="pill" style={{ background: accent }}>

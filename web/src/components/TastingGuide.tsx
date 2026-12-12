@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import AppBar from "./AppBar";
 import { articleBySlug, wineTypeGuides } from "../data/learn";
 
-// Rich, interactive version of the "How to Taste Bourbon" article. Text comes
+// Rich, interactive version of the "How to Taste Scotch" article. Text comes
 // from learn.ts (single source); this adds visuals + interactivity on top.
 
 const STEP_ICONS = ["🥃", "👁️", "👃", "👅", "⏱️", "💧"]; // set up, look, nose, taste, finish, add water
@@ -13,7 +13,7 @@ const STEP_TINTS = ["var(--accent-1)", "var(--ink-soft)", "var(--primary)", "var
 import { FLAVOR_GROUPS as FLAVORS } from "./FlavorWheel";
 
 const GLASSES = [
-  { emoji: "🥃", name: "Glencairn / Copita", verdict: "best", note: "Tulip bowl and narrow rim funnel aroma straight to your nose — the bourbon standard." },
+  { emoji: "🥃", name: "Glencairn / Copita", verdict: "best", note: "Tulip bowl and narrow rim funnel aroma straight to your nose — the usual choice for whisky." },
   { emoji: "🍷", name: "Tulip snifter", verdict: "ok", note: "Works in a pinch — concentrates aroma reasonably well." },
   { emoji: "🥃", name: "Rocks / shot glass", verdict: "avoid", note: "Built for cocktails and shots, not nosing. Skip it for tasting." },
 ];
@@ -21,20 +21,8 @@ const V_COLOR: Record<string, string> = { best: "var(--bourbon-deep)", ok: "var(
 const V_BG: Record<string, string> = { best: "var(--success-bg)", ok: "var(--warning-bg)", avoid: "var(--error-bg)" };
 const V_LABEL: Record<string, string> = { best: "Best", ok: "OK", avoid: "Avoid" };
 
-function Photo({ file, alt }: { file: string; alt: string }) {
-  return (
-    <img
-      src={`https://commons.wikimedia.org/wiki/Special:FilePath/${file}?width=900`}
-      alt={alt}
-      loading="lazy"
-      referrerPolicy="no-referrer"
-      onError={(e) => { (e.currentTarget.closest(".tg-photo") as HTMLElement)?.classList.add("noimg"); }}
-    />
-  );
-}
-
 export default function TastingGuide() {
-  const a = articleBySlug("how-to-taste-bourbon")!;
+  const a = articleBySlug("how-to-taste-scotch")!;
   const steps = a.sections.slice(0, 6); // Set up, Look, Nose, Taste, Finish, Add water
   const profiles = a.sections.find((s) => s.heading === "Nose");
   const additives = a.sections.find((s) => s.heading === "Add water");
@@ -51,7 +39,11 @@ export default function TastingGuide() {
         {/* Hero */}
         <div className="tg-hero">
           <div className="tg-photo">
-            <Photo file="Bourbon_barrels_aging.jpg" alt="Bourbon barrels aging in a rickhouse" />
+            <img
+              src="/photos/casks.webp"
+              alt="Oak casks outside a warehouse at Jura Distillery"
+              onError={(e) => { (e.currentTarget.closest(".tg-photo") as HTMLElement)?.classList.add("noimg"); }}
+            />
           </div>
           <div className="tg-hero-text">
             <span className="kicker">Do a tasting</span>
@@ -59,6 +51,11 @@ export default function TastingGuide() {
             <p>{a.subtitle}</p>
           </div>
         </div>
+
+        <p className="muted tg-note">
+          Casks at Jura Distillery. Photo: Bjarne Henning Kvaal…,{" "}
+          <a className="linklike" style={{ display: "inline" }} href="https://commons.wikimedia.org/wiki/File:Jura_Distillery_casks_at_warehouse_-_panoramio_(1).jpg" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>
+        </p>
 
         {/* The ritual — illustrated steps */}
         <div className="section-head"><span className="kicker">Six steps</span><h2>The Ritual</h2></div>
@@ -99,7 +96,7 @@ export default function TastingGuide() {
             </div>
           ))}
         </div>
-        <p className="muted tg-note">Tip: color comes from the barrel, not additives — bourbon can't be color-adjusted. A deep mahogany usually means more years or a hotter rickhouse spot, but don't judge richness by color alone.</p>
+        <p className="muted tg-note">Tip: cask type and time shape colour, but Scotch may also be tinted with plain caramel colouring, so don't judge age or richness by colour alone.</p>
 
         {/* Glassware comparison */}
         <div className="section-head"><span className="kicker">Gear</span><h2>The Right Glass</h2></div>

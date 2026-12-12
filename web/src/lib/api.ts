@@ -552,7 +552,7 @@ export async function adminCosts(refresh = false): Promise<AdminCosts> {
 
 
 
-// ---- Bourbon assistant ----
+// ---- Scotch assistant ----
 export async function askChat(
   message: string,
   history: { role: "user" | "assistant"; content: string }[]

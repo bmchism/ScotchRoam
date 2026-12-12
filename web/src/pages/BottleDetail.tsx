@@ -1,8 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useParams, Navigate } from "react-router-dom";
+import { useParams, Navigate, Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import AppBar from "../components/AppBar";
-import AfBadge from "../components/AfBadge";
 import BottleVisual from "../components/BottleVisual";
 import NotesReviews from "../components/NotesReviews";
 import Disclaimer from "../components/Disclaimer";
@@ -228,21 +227,16 @@ export default function BottleDetail() {
           <div className="stat-row">
             <div className="stat">
               <div className="n">{bottle.abv}%</div>
-              <div className="l">{bottle.proof} proof</div>
+              <div className="l">ABV</div>
             </div>
             <div className="stat">
               <div className="n">{bottle.age ?? "NAS"}</div>
               <div className="l">Age</div>
             </div>
-            <div className="stat">
-              <div className="n">{bottle.charLevel?.split(" ")[0] ?? "—"}</div>
-              <div className="l">Char</div>
-            </div>
           </div>
         </motion.div>
 
         <div style={{ display: "flex", gap: 8, marginTop: 12, flexWrap: "wrap", alignItems: "center" }}>
-          {(bottle.style ?? bottle.expression) === "Bottled-in-Bond" && <AfBadge size="md" asLink />}
           {bottle.verified === false && (
             <span className="badge" style={{ background: "var(--warning-bg)", color: "var(--amber)" }}>
               Pending review
@@ -310,23 +304,14 @@ export default function BottleDetail() {
           </>
         )}
 
-        {distillery && (distillery?.masterDistiller || bottle.mashBill) && (
-          <div className="card" style={{ marginTop: 12 }}>
+        {distillery && (
+          <Link to={`/distillery/${distillery.id}`} className="card tap" style={{ display: "block", marginTop: 12 }}>
             <span className="kicker">Distillery</span>
             <h3 style={{ fontFamily: "var(--serif)", margin: "6px 0 6px" }}>
               {distillery.name}
             </h3>
-            {distillery?.masterDistiller && (
-              <p className="muted" style={{ margin: "0 0 4px", fontSize: 14 }}>
-                Master distiller: {distillery?.masterDistiller}
-              </p>
-            )}
-            {bottle.mashBill && (
-              <p className="muted" style={{ margin: 0, fontSize: 14 }}>
-                Mash bill: {bottle.mashBill}
-              </p>
-            )}
-          </div>
+            {distillery.notes && <p className="muted" style={{ margin: 0, fontSize: 14 }}>{distillery.notes}</p>}
+          </Link>
         )}
 
         <NotesReviews bottleId={bottle.id} accent={bottle.accent} />
@@ -334,7 +319,7 @@ export default function BottleDetail() {
         <div className="section-head"><span className="kicker">Find a bottle</span><h2>Where to Buy</h2></div>
         <div className="card stack">
           <a className="btn ghost block" href={`https://www.wine-searcher.com/find/${encodeURIComponent(bottle.name)}`} target="_blank" rel="noopener noreferrer" style={{ textAlign: "center" }}>🔎 Search prices</a>
-          <a className="btn ghost block" href={`https://www.google.com/search?tbm=shop&q=${encodeURIComponent(bottle.name + " bourbon")}`} target="_blank" rel="noopener noreferrer" style={{ textAlign: "center" }}>🛒 Compare on Google Shopping</a>
+          <a className="btn ghost block" href={`https://www.google.com/search?tbm=shop&q=${encodeURIComponent(bottle.name + " scotch whisky")}`} target="_blank" rel="noopener noreferrer" style={{ textAlign: "center" }}>🛒 Compare on Google Shopping</a>
           <div className="muted" style={{ fontSize: 12 }}>Live search — prices and availability vary by region.</div>
         </div>
 

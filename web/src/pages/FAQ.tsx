@@ -15,8 +15,8 @@ const FAQS: { q: string; a: string }[] = [
     a: "Enter the same email you used before. Your tastings are saved under it. We store nothing else about you.",
   },
   {
-    q: "What does “Bottled-in-Bond” mean?",
-    a: "Bottled-in-Bond is bourbon's gold standard, set by the Bottled-in-Bond Act of 1897: 100 proof, the product of one distillery and one distilling season, aged at least four years in a federally bonded warehouse. It's a legal guarantee of authenticity and provenance — and nothing but water may be added to proof it down. We label these expressions where verified.",
+    q: "What does “single malt” mean?",
+    a: "Single Malt Scotch is made only from malted barley, distilled in pot stills at a single distillery. It can still combine many casks from that distillery. It must mature at least three years in oak in Scotland and be bottled at 40% ABV or more.",
   },
   {
     q: "Are my tasting notes private?",

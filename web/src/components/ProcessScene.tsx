@@ -1,8 +1,8 @@
 import type { SceneId } from "../data/process";
 
 
-// Original animated SVG scenes for the bourbon-making process.
-// Each is stylized in the bourbon-premium palette and lightly animated.
+// Original animated SVG scenes for the whisky-making process.
+// Each is stylized in the warm whisky palette and lightly animated.
 
 export default function ProcessScene({ id, accent }: { id: SceneId; accent: string }) {
   return (
@@ -15,8 +15,8 @@ export default function ProcessScene({ id, accent }: { id: SceneId; accent: stri
 }
 
 const SCENES: Record<string, JSX.Element> = {
-  // 1 — Fields of grain (corn, rye, wheat, barley) under the sun
-  grain: (
+  // 1 — A field of barley under the sun
+  barley: (
     <g>
       <circle cx="158" cy="34" r="16" fill="#F2C14E" opacity="0.85" className="anim-pulse" />
       <rect x="0" y="110" width="200" height="40" fill="#C28A3D" opacity="0.25" rx="4" />
@@ -28,16 +28,15 @@ const SCENES: Record<string, JSX.Element> = {
       ))}
     </g>
   ),
-  // 2 — Milling: grinding grain into meal
-  mill: (
+  // 2 — Malting: a kiln with its pagoda roof, peat smoke rising
+  malt: (
     <g>
-      <rect x="70" y="40" width="60" height="50" rx="8" fill="#8B4513" opacity="0.4" />
-      <circle cx="100" cy="65" r="20" fill="#A0522D" opacity="0.5" />
-      <circle cx="100" cy="65" r="20" fill="none" stroke="var(--acc)" strokeWidth="2" className="anim-spin" style={{ transformOrigin: "100px 65px" }} />
-      <path d="M100 53 L100 77 M88 65 L112 65 M92 57 L108 73 M108 57 L92 73" stroke="var(--acc)" strokeWidth="1.5" opacity="0.6" />
-      <rect x="80" y="92" width="40" height="6" rx="3" fill="#6B4423" opacity="0.5" />
-      {[86, 96, 106, 116].map((x, i) => (
-        <circle key={i} cx={x} cy={104 + (i % 2) * 4} r="2.5" fill="var(--acc)" opacity="0.5" />
+      <rect x="62" y="70" width="76" height="60" rx="4" fill="#8B4513" opacity="0.45" />
+      <path d="M56 70 L100 38 L144 70 Z" fill="var(--acc)" opacity="0.6" />
+      <path d="M84 40 L100 24 L116 40 Z" fill="#6B4423" opacity="0.7" />
+      <rect x="90" y="102" width="20" height="28" rx="3" fill="#2a1810" opacity="0.5" />
+      {[92, 100, 108].map((x, i) => (
+        <path key={i} d={`M${x} 24 Q${x + 6} 16 ${x} 6`} stroke="var(--acc)" strokeWidth="2" fill="none" opacity="0.6" className="anim-pulse" style={{ animationDelay: `${i * 0.3}s` }} />
       ))}
     </g>
   ),
@@ -54,7 +53,7 @@ const SCENES: Record<string, JSX.Element> = {
       <path d="M82 50 Q86 40 82 32 M100 48 Q104 38 100 30 M118 50 Q122 40 118 32" stroke="#fff" strokeWidth="1.5" opacity="0.25" fill="none" />
     </g>
   ),
-  // 4 — Fermentation tanks (cypress fermenters)
+  // 4 — Fermentation in wooden washbacks
   ferment: (
     <g>
       {[55, 100, 145].map((x, i) => (
@@ -70,34 +69,31 @@ const SCENES: Record<string, JSX.Element> = {
       ))}
     </g>
   ),
-  // 5 — Distillation: column still + doubler
+  // 5 — Distillation: a pair of copper pot stills
   distill: (
     <g>
-      <rect x="56" y="24" width="22" height="106" rx="6" fill="#C0C0C0" opacity="0.45" />
-      <rect x="59" y="28" width="16" height="98" rx="3" fill="#E8E8E8" opacity="0.3" />
-      {[44, 60, 76, 92, 108].map((y, i) => (
-        <line key={i} x1="56" y1={y} x2="78" y2={y} stroke="#8B8B8B" strokeWidth="1.5" opacity="0.4" />
+      {[62, 138].map((x) => (
+        <g key={x}>
+          <ellipse cx={x} cy="102" rx="28" ry="26" fill="#B87333" opacity="0.55" />
+          <path d={`M${x - 14} 80 Q${x - 4} 60 ${x - 5} 40 L${x + 5} 40 Q${x + 4} 60 ${x + 14} 80 Z`} fill="#B87333" opacity="0.55" />
+          <rect x={x - 24} y="126" width="48" height="6" rx="3" fill="#6B4423" opacity="0.5" />
+        </g>
       ))}
-      <path d="M78 36 Q110 30 124 52" stroke="#B87333" strokeWidth="3" fill="none" opacity="0.7" />
-      <ellipse cx="132" cy="92" rx="20" ry="30" fill="#B87333" opacity="0.5" />
-      <ellipse cx="132" cy="92" rx="20" ry="30" fill="none" stroke="#8B5A2B" strokeWidth="2" opacity="0.5" />
-      <path d="M124 52 L132 62" stroke="#B87333" strokeWidth="3" opacity="0.7" />
-      <path d="M132 122 L132 132 L150 132" stroke="var(--acc)" strokeWidth="2" opacity="0.6" fill="none" />
+      <path d="M62 40 Q62 24 96 34 L110 56" stroke="#B87333" strokeWidth="4" fill="none" opacity="0.7" />
+      <path d="M138 40 Q138 22 170 34 L182 62" stroke="#B87333" strokeWidth="4" fill="none" opacity="0.7" />
     </g>
   ),
-  // 6 — Barreling: charring a new oak barrel
-  barrel: (
+  // 6 — Filling an oak cask
+  cask: (
     <g>
       <path d="M78 40 Q72 75 78 110 L122 110 Q128 75 122 40 Z" fill="#A0522D" opacity="0.6" />
       <path d="M76 55 L124 55 M74 75 L126 75 M76 95 L124 95" stroke="#5a2f17" strokeWidth="2.5" opacity="0.6" />
       <ellipse cx="100" cy="40" rx="22" ry="7" fill="#8B4513" opacity="0.6" />
       <ellipse cx="100" cy="40" rx="14" ry="4" fill="#2a1810" opacity="0.7" />
-      {[92, 100, 108].map((x, i) => (
-        <path key={i} d={`M${x} 38 Q${x + 2} 28 ${x} 20`} stroke="#E8743B" strokeWidth="2" fill="none" opacity="0.7" className="anim-pulse" style={{ animationDelay: `${i * 0.3}s` }} />
-      ))}
+      <path d="M100 6 L100 30" stroke="var(--acc)" strokeWidth="3" opacity="0.7" className="anim-pulse" />
     </g>
   ),
-  // 7 — Aging in rickhouse stacks
+  // 7 — Maturing in the warehouse
   age: (
     <g>
       {[0, 1, 2].map((row) => (
@@ -124,7 +120,7 @@ const SCENES: Record<string, JSX.Element> = {
       <rect x="92" y="20" width="16" height="15" rx="4" fill="#8B4513" opacity="0.6" />
       <rect x="94" y="10" width="12" height="12" rx="3" fill="#A0522D" opacity="0.5" />
       <rect x="90" y="70" width="20" height="40" rx="2" fill="rgba(255,255,255,0.12)" />
-      <text x="100" y="92" textAnchor="middle" fontSize="6" fill="rgba(255,255,255,0.65)">BOURBON</text>
+      <text x="100" y="92" textAnchor="middle" fontSize="6" fill="rgba(255,255,255,0.65)">SCOTCH</text>
       <ellipse cx="100" cy="130" rx="8" ry="3" fill="rgba(0,0,0,0.1)" />
     </g>
   ),

@@ -1,35 +1,35 @@
 // Canonical domain types for Scotch Roam (web).
 // Mirrors shared/src/types.ts — the single source of truth.
 
-export type BourbonStyle =
-  | "Straight"
-  | "Single Barrel"
-  | "Small Batch"
-  | "Bottled-in-Bond"
-  | "Wheated"
-  | "High Rye"
-  | "Barrel Proof"
-  | "Rye";
+export type ScotchStyle =
+  | "Single Malt"
+  | "Blended"
+  | "Blended Malt"
+  | "Single Grain"
+  | "Cask Strength"
+  | "Peated"
+  | "Sherry Cask"
+  | "Bourbon Cask"; // matured in ex-bourbon casks
 
-// Expression is the bourbon style category (alias kept for the tasting engine,
+// Expression is the style category (alias kept for the tasting engine,
 // which is spirit-agnostic and refers to a bottle's category as its "expression").
-export type Expression = BourbonStyle;
+export type Expression = ScotchStyle;
 
-export const EXPRESSIONS: BourbonStyle[] = [
-  "Straight",
-  "Single Barrel",
-  "Small Batch",
-  "Bottled-in-Bond",
-  "Wheated",
-  "High Rye",
-  "Barrel Proof",
-  "Rye",
+export const EXPRESSIONS: ScotchStyle[] = [
+  "Single Malt",
+  "Blended",
+  "Blended Malt",
+  "Single Grain",
+  "Cask Strength",
+  "Peated",
+  "Sherry Cask",
+  "Bourbon Cask",
 ];
 
 export interface Distillery {
   id: string;
   name: string;
-  region: string; // e.g. "Frankfort, Kentucky"
+  region: string; // e.g. "Speyside, Scotland"
   country?: string;
   masterDistiller?: string;
   otherBrands?: string[];
@@ -50,15 +50,15 @@ export interface Bottle {
   additiveFree?: boolean;
   proof: number;
   name: string;
-  distillery: string; // producing distillery, e.g. "Buffalo Trace"
+  distillery: string; // producing distillery, e.g. "glenfiddich"
   expression: Expression;
   wineType?: string;
   abv: number;
-  region?: string; // e.g. "Kentucky"
+  region?: string; // e.g. "Islay, Scotland"
   // Style / production
   producer?: string;
   distilleryId?: string;
-  style?: BourbonStyle;
+  style?: ScotchStyle;
   age?: string; // age statement, e.g. "10 Year" or "NAS"
   mashBill?: string; // e.g. "Wheated" or "75% corn, 13% rye, 12% malted barley"
   country?: string;
@@ -66,8 +66,8 @@ export interface Bottle {
   fermentation?: string;
   stillType?: string;
   distillation?: string;
-  charLevel?: string; // barrel char level, e.g. "#4 (alligator char)"
-  aging?: string; // maturation, e.g. "Aged 6 years in new charred oak"
+  charLevel?: string; // barrel char level, cask char, if published
+  aging?: string; // maturation, e.g. "Aged 12 years in ex-sherry oak"
   // Sensory
   aromas: string[];
   flavors: string[];

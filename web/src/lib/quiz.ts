@@ -1,4 +1,4 @@
-import type { Bottle } from "../types";
+import { EXPRESSIONS, type Bottle } from "../types";
 
 export interface LocalQuizQuestion {
   id: string;
@@ -19,20 +19,20 @@ export function buildQuiz(bottles: Bottle[]): LocalQuizQuestion[] {
   const qs: LocalQuizQuestion[] = [];
   if (bottles.length < 2) return qs;
 
-  // Q1: which bourbon style is this bottle?
+  // Q1: which style is this bottle?
   const styleOf = (b: Bottle) => (b.style ?? b.expression) as string;
   const types = [...new Set(bottles.map(styleOf))];
   if (types.length > 1) {
     const target = pick(bottles, 0);
     qs.push({
       id: "q-style",
-      text: `What style of bourbon is ${target.name}?`,
+      text: `Which style is ${target.name}?`,
       options: dedupe([
         styleOf(target),
-        "Straight", "Single Barrel", "Small Batch", "Bottled-in-Bond", "Wheated", "High Rye", "Barrel Proof",
+        ...EXPRESSIONS,
       ].filter((s) => s !== styleOf(target))).slice(0, 3).concat(styleOf(target)),
       correctIndex: -1,
-      explanation: `${target.name} is a ${styleOf(target)} bourbon.`,
+      explanation: `${target.name} is listed as ${styleOf(target)}.`,
     });
     fixIndex(qs[qs.length - 1], styleOf(target));
   }
@@ -45,44 +45,30 @@ export function buildQuiz(bottles: Bottle[]): LocalQuizQuestion[] {
     options: dedupe([
       regionBottle.region ?? "",
       ...bottles.filter((b) => b.region !== regionBottle.region).map((b) => b.region ?? ""),
-      "Frankfort, Kentucky",
-      "Louisville, Kentucky",
-      "Bardstown, Kentucky",
+      "Speyside, Scotland",
+      "Islay, Scotland",
+      "Highland, Scotland",
     ].filter(Boolean)).slice(0, 4),
     correctIndex: -1,
     explanation: `${regionBottle.name} comes from ${regionBottle.region}.`,
   });
   fixIndex(qs[qs.length - 1], regionBottle.region ?? "");
 
-  // Q3: mash bill / dominant grain
-  const mashBottle = bottles.find((b) => b.mashBill && b.mashBill.length > 0) ?? pick(bottles, 2);
-  if (mashBottle?.mashBill) {
-    const mash = mashBottle.mashBill;
-    qs.push({
-      id: "q-mashbill",
-      text: `What best describes the mash bill of ${mashBottle.name}?`,
-      options: dedupe([
-        mash,
-        "Wheated (corn + wheat)", "High rye (corn + extra rye)", "Traditional (corn + rye + barley)", "Four-grain",
-      ].filter((g) => g !== mash)).slice(0, 3).concat(mash),
-      correctIndex: -1,
-      explanation: `${mashBottle.name} has a mash bill of ${mash}.`,
-    });
-    fixIndex(qs[qs.length - 1], mash);
-  }
-
-  // Q4: Bottled-in-Bond spotting
-  const bonded = bottles.find((b) => styleOf(b) === "Bottled-in-Bond");
-  if (bonded) {
-    qs.push({
-      id: "q-bonded",
-      text: `Which of these pours is Bottled-in-Bond (100 proof, single distillery, single season, 4+ years)?`,
-      options: shuffle(bottles.map((b) => b.name), 5),
-      correctIndex: -1,
-      explanation: `${bonded.name} is Bottled-in-Bond.`,
-    });
-    fixIndex(qs[qs.length - 1], bonded.name);
-  }
+  // Q3 + Q4: two rules every Scotch drinker should know
+  qs.push({
+    id: "q-age",
+    text: "What is the minimum time Scotch whisky must mature in oak?",
+    options: ["1 year", "3 years", "8 years", "12 years"],
+    correctIndex: 1,
+    explanation: "By law Scotch matures at least 3 years, in oak casks, in Scotland.",
+  });
+  qs.push({
+    id: "q-grain",
+    text: "Which grain goes into a single malt Scotch?",
+    options: ["Corn", "Rye", "Malted barley", "Wheat"],
+    correctIndex: 2,
+    explanation: "Single malt is made only from malted barley, in pot stills, at one distillery.",
+  });
 
   // Q5: ABV of the flight's strongest
   const strongest = [...bottles].sort((a, b) => b.abv - a.abv)[0];

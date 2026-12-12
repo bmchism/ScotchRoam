@@ -12,7 +12,7 @@ export default function Responsible() {
         </div>
 
         <p className="lead">
-          Scotch Roam is about appreciating great bourbon — its craft, aroma, and
+          Scotch Roam is about appreciating great Scotch — its craft, aroma, and
           flavor — not drinking a lot of it. A tasting is about small pours and paying
           attention, not volume.
         </p>

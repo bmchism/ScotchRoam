@@ -30,7 +30,6 @@ export default function Catalog() {
   const [loading, setLoading] = useState(true);
   const [q, setQ] = useState("");
   const [sort, setSort] = useState<Sort>("pop");
-  const [afOnly, setAfOnly] = useState(false);
   const [favOnly, setFavOnly] = useState(false);
   const [country, setCountry] = useState("All");
   const [region, setRegion] = useState("All");
@@ -89,7 +88,6 @@ export default function Catalog() {
     let out = all.filter((b) => {
       const style = b.style || b.expression || "";
       if (active !== "All" && style !== active) return false;
-      if (afOnly && style !== "Bottled-in-Bond") return false;
       if (favOnly && !favs.has(b.id)) return false;
       const r = b.region || "";
       if (country !== "All" && !r.toLowerCase().includes(country.toLowerCase())) return false;
@@ -102,15 +100,13 @@ export default function Catalog() {
         case "za": return b.name.localeCompare(a.name);
         case "abv-desc": return (b.abv || 0) - (a.abv || 0) || a.name.localeCompare(b.name);
         case "abv-asc": return (a.abv || 0) - (b.abv || 0) || a.name.localeCompare(b.name);
-        case "expr": return exprIndex(a.style || a.expression || "Straight") - exprIndex(b.style || b.expression || "Straight") || a.name.localeCompare(b.name);
+        case "expr": return exprIndex(a.style || a.expression || "Single Malt") - exprIndex(b.style || b.expression || "Single Malt") || a.name.localeCompare(b.name);
         case "pop": return (pop.get(b.id) ?? 0) - (pop.get(a.id) ?? 0) || a.name.localeCompare(b.name);
         default: return a.name.localeCompare(b.name);
       }
     });
     return out;
-  }, [all, active, q, sort, afOnly, favOnly, country, region, favs, pop]);
-
-  const afCount = useMemo(() => all.filter((b) => (b.style || b.expression) === "Bottled-in-Bond").length, [all]);
+  }, [all, active, q, sort, favOnly, country, region, favs, pop]);
 
   return (
     <>
@@ -120,8 +116,7 @@ export default function Catalog() {
           <span className="kicker">The Catalog{live ? " · live" : ""}</span>
           <h1>Explore Scotch</h1>
           <p>
-            {all.length} bottles across every style. Search, filter, and sort —
-            the 🏛️ badge marks Bottled-in-Bond bottles.
+            {all.length} bottles across every style. Search, filter, and sort.
           </p>
         </div>
 
@@ -130,7 +125,7 @@ export default function Catalog() {
           className="field"
           style={{ marginTop: 12 }}
           aria-label="Search bottles"
-          placeholder="Search distillery, region, mash bill…"
+          placeholder="Search bottle, distillery, region…"
           value={q}
           onChange={(e) => setQ(e.target.value)}
         />
@@ -164,14 +159,11 @@ export default function Catalog() {
           <span className="count-pill">{list.length}</span>
         </div>
         <div className="catalog-controls" style={{ marginTop: 6 }}>
-          <button className={`chip tap${afOnly ? " active" : ""}`} onClick={() => setAfOnly((v) => !v)}>
-            🏛️ Bottled-in-Bond{afCount ? ` · ${afCount}` : ""}
-          </button>
           <button className={`chip tap${favOnly ? " active" : ""}`} onClick={() => setFavOnly((v) => !v)}>
             ★ Favorites
           </button>
-          {(country !== "All" || region !== "All" || afOnly || favOnly || active !== "All") && (
-            <button className="chip tap" onClick={() => { setActive("All"); setCountry("All"); setRegion("All"); setAfOnly(false); setFavOnly(false); setQ(""); }}>
+          {(country !== "All" || region !== "All" || favOnly || active !== "All") && (
+            <button className="chip tap" onClick={() => { setActive("All"); setCountry("All"); setRegion("All"); setFavOnly(false); setQ(""); }}>
               ✕ Clear all
             </button>
           )}
@@ -183,13 +175,13 @@ export default function Catalog() {
           <div className="empty-state" style={{ textAlign: "center", padding: "40px 12px" }}>
             <div style={{ fontSize: 40 }}>🍸</div>
             <p className="muted" style={{ marginTop: 8, fontSize: 14.5 }}>No bottles match those filters.</p>
-            <button className="btn ghost" style={{ marginTop: 10 }} onClick={() => { setActive("All"); setQ(""); setAfOnly(false); setFavOnly(false); setCountry("All"); setRegion("All"); }}>
+            <button className="btn ghost" style={{ marginTop: 10 }} onClick={() => { setActive("All"); setQ(""); setFavOnly(false); setCountry("All"); setRegion("All"); }}>
               Clear filters
             </button>
           </div>
         ) : (
           // Re-stagger on filter/sort change (not on every keystroke) for visual continuity.
-          <motion.div key={`${active}|${sort}|${afOnly}|${favOnly}|${country}|${region}`} className="list" style={{ marginTop: 12 }}>
+          <motion.div key={`${active}|${sort}|${favOnly}|${country}|${region}`} className="list" style={{ marginTop: 12 }}>
             {list.map((b, i) => (
               <BottleCard key={b.id} bottle={b} index={Math.min(i, 8)} />
             ))}
