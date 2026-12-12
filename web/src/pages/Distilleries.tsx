@@ -20,7 +20,7 @@ export default function Distilleries() {
         <div className="page-title">
           <span className="kicker">Meet the producers</span>
           <h1>Scotch Distilleries</h1>
-          <p>From Speyside to Islay — the places and blenders behind the bottles.</p>
+          <p>From Speyside to Islay: the places and blenders behind the bottles.</p>
         </div>
 
         <div className="chips">

@@ -6,7 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 const KEY = "scotch.onboarded.v1";
 
 const STEPS = [
-  { emoji: "🥃", title: "Explore great scotches", body: "Browse bottles by style, region, and distillery — from everyday blends to rare single malts." },
+  { emoji: "🥃", title: "Explore great scotches", body: "Browse bottles by style, region, and distillery: from everyday blends to rare single malts." },
   { emoji: "🥂", title: "Build & host a tasting", body: "Assemble a flight, run a guided tasting solo, or host friends live with a QR code, shared ratings, and a quiz. Keep notes as you go." },
 ];
 

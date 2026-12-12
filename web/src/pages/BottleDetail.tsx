@@ -320,7 +320,7 @@ export default function BottleDetail() {
         <div className="card stack">
           <a className="btn ghost block" href={`https://www.wine-searcher.com/find/${encodeURIComponent(bottle.name)}`} target="_blank" rel="noopener noreferrer" style={{ textAlign: "center" }}>🔎 Search prices</a>
           <a className="btn ghost block" href={`https://www.google.com/search?tbm=shop&q=${encodeURIComponent(bottle.name + " scotch whisky")}`} target="_blank" rel="noopener noreferrer" style={{ textAlign: "center" }}>🛒 Compare on Google Shopping</a>
-          <div className="muted" style={{ fontSize: 12 }}>Live search — prices and availability vary by region.</div>
+          <div className="muted" style={{ fontSize: 12 }}>Live search: prices and availability vary by region.</div>
         </div>
 
         {user && recs.length > 0 && (
