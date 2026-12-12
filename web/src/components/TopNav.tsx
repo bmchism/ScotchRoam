@@ -6,7 +6,7 @@ import Wordmark from "../design/ui/Wordmark";
 // Desktop-only top navigation. The bottom tab bar is a mobile pattern; on wider
 // screens this persistent header gives always-visible navigation on every page.
 const items = [
-  { to: "/home", label: "Home", Icon: HomeIcon },
+  { to: "/home", label: "Overview", Icon: HomeIcon },
   { to: "/learn", label: "Learn", Icon: BookIcon },
   { to: "/catalog", label: "Scotch", Icon: GlassIcon },
   { to: "/tastings", label: "Tastings", Icon: UsersIcon },
