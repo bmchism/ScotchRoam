@@ -2,7 +2,7 @@ import { chat } from "./lib/anthropic.js";
 import { getItem, putItem } from "./lib/ddb.js";
 
 // Cache single-turn (history-free) answers keyed by the normalized question, so
-// repeated FAQs ("what's a high-rye bourbon?") never re-hit Claude.
+// repeated FAQs ("what's a peated Scotch?") never re-hit Claude.
 function normalize(s: string): string {
   return s.toLowerCase().trim().replace(/\s+/g, " ").replace(/[?.!]+$/, "");
 }
@@ -13,20 +13,20 @@ function hash(s: string): string {
 }
 const cacheKey = (msg: string) => ({ PK: `CHAT#${hash(normalize(msg))}`, SK: "#R" });
 
-// askChat resolver: the floating bourbon assistant. Stays on-topic (bourbon /
-// whiskey / tasting), concise, friendly. History is passed as a JSON
+// askChat resolver: the floating Scotch assistant. Stays on-topic (Scotch whisky /
+// tasting), concise, friendly. History is passed as a JSON
 // string of prior turns to keep the GraphQL schema simple.
 
 const SYSTEM = `You are Scotch Roam's in-app Scotch whisky guide — warm, knowledgeable, and concise.
-Answer questions about Scotch whisky: how it's made, brands, distilleries, expressions
-(straight, single barrel, small batch, bottled-in-bond, wheated, high rye, barrel proof, rye),
-mash bills, age statements, regions, tasting, cocktails, food pairings, and hosting tastings.
+Answer questions about Scotch whisky: how it's made, brands, distilleries, styles
+(single malt, blended, blended malt, single grain, cask strength, peated, sherry cask, bourbon cask),
+peat, casks, age statements, regions, tasting, cocktails, food pairings, and hosting tastings.
 Rules:
 - Keep replies under ~120 words unless asked for more. Be specific and practical.
-- If a question is clearly unrelated to Scotch/whisky or drinking culture, politely
-  decline in one short sentence and offer to help with bourbon instead.
+- If a question is clearly unrelated to Scotch whisky or drinking culture, politely
+  decline in one short sentence and offer to help with Scotch instead.
 - Never give medical advice or encourage overconsumption; promote responsible drinking if relevant.
-- If unsure of a precise fact (e.g., an exact mash bill), say so rather than inventing it.`;
+- If unsure of a precise fact (e.g., an exact cask mix), say so rather than inventing it.`;
 
 interface ChatTurn {
   role: "user" | "assistant";

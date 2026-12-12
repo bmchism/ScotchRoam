@@ -59,7 +59,7 @@ async function sendTestPush(uid: string): Promise<boolean> {
   if (!(await ensureVapid())) return false;
   const subs = await queryPartition<any>(`USER#${uid}`, "PUSHSUB#");
   if (!subs.length) return false;
-  const payload = JSON.stringify({ title: "🥃 Bourbon Roam", body: "Push notifications are working — cheers!", url: "/home" });
+  const payload = JSON.stringify({ title: "🥃 Scotch Roam", body: "Push notifications are working — cheers!", url: "/home" });
   let ok = false;
   for (const s of subs) {
     try {
@@ -558,9 +558,9 @@ async function setReviewModeration(bottleId: string, userId: string, decision: s
 }
 
 const ACCENTS: Record<string, string> = {
-  Straight: "#8C4A2F", "Single Barrel": "#A66A33", "Small Batch": "#B5651D",
-  "Bottled-in-Bond": "#7A3B1E", Wheated: "#C28A3D", "High Rye": "#9A5A2A",
-  "Barrel Proof": "#6E2F1A", Rye: "#5E3A1E",
+  "Single Malt": "#8C4A2F", Blended: "#A66A33", "Blended Malt": "#B5651D",
+  "Single Grain": "#C28A3D", "Cask Strength": "#6E2F1A", Peated: "#4A4238",
+  "Sherry Cask": "#7A2E2A", "Bourbon Cask": "#9A5A2A",
 };
 // Admin edit of an enriched bottle (verify/correct fields).
 async function adminPatchBottle(id: string, patch: any): Promise<Bottle> {
