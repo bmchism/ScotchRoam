@@ -24,7 +24,7 @@ export const one = async (entry: TopWineSeed): Promise<OneResult> => {
   try {
     // Map seed fields to enrich hint format
     const brand = entry.producer;
-    const expression = entry.style as any;
+    const expression = entry.wineType as any;
     const bottleName = entry.name;
 
     const bottle = await enrich({
@@ -32,14 +32,14 @@ export const one = async (entry: TopWineSeed): Promise<OneResult> => {
     });
     return {
       brand,
-      expression: entry.style,
+      expression: entry.wineType,
       status: "enriched",
       bottleId: bottle.id,
     };
   } catch (err) {
     return {
       brand: entry.producer,
-      expression: entry.style,
+      expression: entry.wineType,
       status: "error",
       error: (err as Error).message,
     };
