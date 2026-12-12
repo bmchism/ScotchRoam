@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
-import { motion } from "framer-motion";
 import AppBar from "../components/AppBar";
-import BottleCard from "../components/BottleCard";
+import BottleVisual from "../components/BottleVisual";
+import CatalogCard from "../design/ui/CatalogCard";
 import { SkeletonList } from "../components/Skeleton";
 import Disclaimer from "../components/Disclaimer";
 import { listBottles, bottlePopularity } from "../lib/api";
@@ -20,6 +20,8 @@ const SORTS: { v: Sort; label: string }[] = [
   { v: "abv-asc", label: "ABV low → high" },
   { v: "expr", label: "By style" },
 ];
+
+const PAGE = 48;
 
 const exprIndex = (e: Expression) => EXPRESSIONS.indexOf(e);
 
@@ -108,28 +110,33 @@ export default function Catalog() {
     return out;
   }, [all, active, q, sort, favOnly, country, region, favs, pop]);
 
+  const pageKey = `${active}|${sort}|${favOnly}|${country}|${region}|${q}`;
+  const [page, setPage] = useState({ key: "", n: PAGE });
+  const shown = page.key === pageKey ? page.n : PAGE;
+
   return (
     <>
       <AppBar />
-      <main className="screen">
-        <div className="page-title">
-          <span className="kicker">The Catalog{live ? " · live" : ""}</span>
-          <h1>Explore Scotch</h1>
-          <p>
-            {all.length} bottles across every style. Search, filter, and sort.
-          </p>
-        </div>
+      <main className="screen cat-screen">
+        <section className="rl-hero cat-hero">
+          <div className="rl-in">
+            <span className="rl-pill">{all.length || "Loading"} bottles{live ? ", live" : ""}</span>
+            <h1>Explore <em>Scotch</em></h1>
+            <p className="rl-sub">Search by name or place, then filter by style.</p>
+            <div className="cat-search">
+              <input
+                className="field"
+                type="search"
+                aria-label="Search bottles"
+                placeholder="Search bottle, distillery, region…"
+                value={q}
+                onChange={(e) => setQ(e.target.value)}
+              />
+            </div>
+          </div>
+        </section>
 
-
-        <input
-          className="field"
-          style={{ marginTop: 12 }}
-          aria-label="Search bottles"
-          placeholder="Search bottle, distillery, region…"
-          value={q}
-          onChange={(e) => setQ(e.target.value)}
-        />
-
+        <div className="cat-wrap">
         <div className="chips">
           {filters.map((f) => (
             <button
@@ -156,7 +163,6 @@ export default function Catalog() {
             <option value="All">All Regions</option>
             {regions.slice(0, 30).map((r) => <option key={r} value={r}>{r}</option>)}
           </select>
-          <span className="count-pill">{list.length}</span>
         </div>
         <div className="catalog-controls" style={{ marginTop: 6 }}>
           <button className={`chip tap${favOnly ? " active" : ""}`} onClick={() => setFavOnly((v) => !v)}>
@@ -169,25 +175,50 @@ export default function Catalog() {
           )}
         </div>
 
+        <p className="cat-count" role="status">{loading ? "Loading bottles" : `${list.length} ${list.length === 1 ? "bottle" : "bottles"}`}</p>
+
         {loading ? (
-          <div style={{ marginTop: 12 }}><SkeletonList rows={6} /></div>
+          <SkeletonList rows={6} />
         ) : list.length === 0 ? (
-          <div className="empty-state" style={{ textAlign: "center", padding: "40px 12px" }}>
-            <div style={{ fontSize: 40 }}>🍸</div>
-            <p className="muted" style={{ marginTop: 8, fontSize: 14.5 }}>No bottles match those filters.</p>
-            <button className="btn ghost" style={{ marginTop: 10 }} onClick={() => { setActive("All"); setQ(""); setFavOnly(false); setCountry("All"); setRegion("All"); }}>
+          <div className="card cat-empty">
+            <p className="muted">No bottles match those filters.</p>
+            <button className="btn secondary" onClick={() => { setActive("All"); setQ(""); setFavOnly(false); setCountry("All"); setRegion("All"); }}>
               Clear filters
             </button>
           </div>
         ) : (
-          // Re-stagger on filter/sort change (not on every keystroke) for visual continuity.
-          <motion.div key={`${active}|${sort}|${favOnly}|${country}|${region}`} className="list" style={{ marginTop: 12 }}>
-            {list.map((b, i) => (
-              <BottleCard key={b.id} bottle={b} index={Math.min(i, 8)} />
-            ))}
-          </motion.div>
+          <div className="cat-grid">
+            {list.slice(0, shown).map((b) => {
+        const imageUrl = b.imageKeys?.[0];
+        const accent = b.accent || "var(--primary)";
+        const style = b.style || b.expression || "Single Malt";
+        const producer = b.producer || b.brand || "";
+        const region = b.region || "";
+        const flavors = b.flavors ?? [];
+              return (
+                <CatalogCard
+                  key={b.id}
+                  to={`/bottle/${b.id}`}
+                  accent={accent}
+                  art={imageUrl ? <img src={imageUrl} alt="" loading="lazy" /> : <BottleVisual name={producer} accent={accent} />}
+                  style={style}
+                  name={b.name}
+                  meta={region ? `${producer} · ${region}` : producer}
+                  tags={flavors}
+                />
+              );
+            })}
+          </div>
+        )}
+        {!loading && list.length > shown && (
+          <div className="cat-more">
+            <button className="btn" onClick={() => setPage({ key: pageKey, n: shown + PAGE })}>
+              Show more bottles
+            </button>
+          </div>
         )}
         <Disclaimer />
+        </div>
       </main>
     </>
   );

@@ -1,5 +1,5 @@
 import type { Bottle } from "../types";
-import { bottleById } from "./bottles";
+import { getBottleSync } from "../lib/bottleStore";
 export interface Flight { id: string; title: string; subtitle: string; bottleIds: string[]; curated: boolean; }
 export const curatedFlights: Flight[] = [
   { id: "scotch-101", title: "Scotch 101", subtitle: "A guided intro from light Speyside to smoky Islay.", bottleIds: ["glenfiddich-12", "glenlivet-12", "highland-park-12", "laphroaig-10"], curated: true },
@@ -9,7 +9,7 @@ export const curatedFlights: Flight[] = [
   { id: "coastal-malts", title: "Coastal & Maritime", subtitle: "Salt, sea spray, and maritime character from Scotland's shores.", bottleIds: ["talisker-10", "oban-14", "springbank-10", "highland-park-12"], curated: true },
   { id: "under-50-all-stars", title: "Under £50 All-Stars", subtitle: "World-class malts that won't break the bank.", bottleIds: ["glenfiddich-12", "ardbeg-10", "monkey-shoulder", "glenmorangie-original"], curated: true },
 ];
-export const bottlesForFlight = (f: Flight): Bottle[] => f.bottleIds.map((id) => bottleById(id)).filter((b): b is Bottle => Boolean(b));
+export const bottlesForFlight = (f: Flight): Bottle[] => f.bottleIds.map((id) => getBottleSync(id)).filter((b): b is Bottle => Boolean(b));
 const CURRENT = "scotch.customFlight";
 export function saveCustomFlight(f: Flight) { localStorage.setItem(CURRENT, JSON.stringify(f)); }
 export function loadCustomFlight(): Flight | null { try { const r = localStorage.getItem(CURRENT); return r ? JSON.parse(r) : null; } catch { return null; } }
