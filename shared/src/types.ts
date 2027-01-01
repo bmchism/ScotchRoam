@@ -140,6 +140,7 @@ export interface TastingSession {
   visibility: Visibility;
   currentStep: number;
   createdAt: string;
+  hostToken?: string; // returned by startSession only
 }
 
 export interface Participant {
